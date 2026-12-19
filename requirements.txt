@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+pillow
+tqdm
+tensorflow
+jupyter
+flask
+waitress
+requests
