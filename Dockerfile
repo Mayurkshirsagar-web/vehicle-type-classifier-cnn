@@ -12,4 +12,4 @@ COPY model/best/final_model_info.json model/best/
 
 EXPOSE 9696
 
-ENTRYPOINT ["waitress-serve", "--listen=0.0.0.0:9696", "predict:app"]
+ENTRYPOINT ["waitress-serve", "--threads=1", "--listen=0.0.0.0:9696", "predict:app"]
