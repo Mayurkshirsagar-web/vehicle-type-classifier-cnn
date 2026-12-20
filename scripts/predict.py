@@ -53,6 +53,19 @@ def predict_vehicle_class(img_bytes):
 
 app = Flask("vehicle_classifier")
 
+@app.route("/", methods=["GET"])
+def home():
+    return """
+    <h2>Vehicle type classifier</h2>
+    <p>Classes: hatchback, motorcycle, pickup, sedan, suv</p>
+    <p><b>API:</b> <code>POST /predict</code> with an image file (form field <code>file</code>)
+    or JSON <code>{"url": "image link"}</code>. Returns the class and probabilities.</p>
+    <p>Try it:</p>
+    <form action="/predict" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" accept="image/*">
+      <button type="submit">Predict</button>
+    </form>
+    """
 
 @app.route("/predict", methods=["POST"])
 def predict():
