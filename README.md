@@ -34,11 +34,23 @@ Images are split and checked in `EDA.ipynb`, three base models are compared and 
 
 ## 1. Problem
 
-Cameras by the road record a lot of vehicles, and knowing the *type* of each one is useful for things like traffic counting, parking and gate access. Labelling them by hand is slow and boring.
+The situation. Roads, parking lots, toll gates and building entrances are watched by fixed cameras that record thousands of vehicles a day. But the footage is just pixels. To do anything useful with it, like counting trucks separately from cars or checking what is coming through a gate, someone first has to know what type each vehicle is. Doing that by eye is slow, tiring and does not scale.
 
-This project trains an image classifier that does it automatically. You send one photo of a vehicle, you get back one of five types and a probability for each type.
+What this project does. It trains an image classifier that looks at one photo of a vehicle and tells you which of five types it is: hatchback, motorcycle, pickup, sedan or SUV. The model sits behind a small web API, so any other program (or a person with curl) can send a photo and get the answer back in a second or two.
 
-Because the classes are imbalanced, I judge models by **macro-F1** (every class counts the same) and show accuracy next to it.
+Input	one JPG or PNG photo of a single vehicle (file upload or image link)
+Output	the predicted type, its probability, and the probability of every class (JSON)
+
+Why it is useful.
+
+1. Traffic counting: counts per vehicle type instead of one "vehicles" number.
+2. Parking: tell motorcycles from larger vehicles, or check that a vehicle fits a bay.
+3. Gate and access control: compare the detected type with what is registered for that pass.
+4. Labelling data: pre-label a big pile of photos, so a person only fixes the mistakes instead of labelling everything from scratch.
+
+How I measure success. The classes are imbalanced (pickup is 36.5% of the data, so always guessing "pickup" is already right 36.5% of the time). Accuracy alone would hide weak classes, so I judge models by macro-F1 (every class counts the same) and show accuracy next to it. The final model reaches 94.3% accuracy and 0.923 macro-F1 on a test set it never saw during tuning (see Results).
+
+Scope. It is trained on about 1,300 cropped photos from fixed roadside cameras, so treat it as a working prototype, not a finished traffic system. It is built for images similar to the training data
 
 ## 2. Dataset
 
