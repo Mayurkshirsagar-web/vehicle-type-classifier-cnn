@@ -1,0 +1,9 @@
+.venv
+.git
+data
+model/baseline
+model/checkpoints
+model/retrained
+*.ipynb
+__pycache__
+.ipynb_checkpoints

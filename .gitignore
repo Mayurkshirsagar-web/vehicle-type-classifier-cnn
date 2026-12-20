@@ -7,3 +7,4 @@ data/raw/
 model/baseline/
 model/checkpoints/
 model/retrained/
+tflite_tmp/
