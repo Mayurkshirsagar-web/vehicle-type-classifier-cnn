@@ -6,3 +6,4 @@ data/raw/
 .env
 model/baseline/
 model/checkpoints/
+model/retrained/
