@@ -1,19 +1,37 @@
+<div align="center">
+
+<img src="images/demo.gif" alt="Vehicle type classifier demo" width="640">
+
 # Vehicle Type Classifier
 
-Give it a photo of a vehicle and it tells you if it is a **hatchback, motorcycle, pickup, sedan or SUV**. Built with transfer learning (EfficientNetB0), served as a small web API in Docker, and deployed on Render.
+An end-to-end deep learning project that recognises the type of a vehicle from a single photo. It uses transfer learning on roadside-camera images, a compact TensorFlow Lite model, and a Dockerized API deployed on Render.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mayurkshirsagar-web/vehicle-type-classifier-cnn/blob/main/vechicle_classifier_training.ipynb)
-[![Live demo](https://img.shields.io/badge/live%20demo-Render-46E3B7)](https://vehicle-type-classifier-cnn.onrender.com)
+<a href="https://vehicle-type-classifier-cnn.onrender.com"><img alt="Try the live demo" src="https://img.shields.io/badge/TRY%20THE%20LIVE%20DEMO-46E3B7?style=for-the-badge"></a>
 
-**Live demo:** <https://vehicle-type-classifier-cnn.onrender.com> (free hosting, the first request after a pause is slow)
+[Live Demo](https://vehicle-type-classifier-cnn.onrender.com) | [Problem](#1-problem) | [Results](#5-results) | [Run Locally](#9-running-the-api-locally) | [Docker](#10-docker) | [Deployment](#11-cloud-deployment) 
 
-![demo page with the upload form](images/home_page.png)
+<img alt="Python 3.11" src="https://img.shields.io/badge/PYTHON-3.11-3776AB?style=flat-square&logo=python&logoColor=white">
+<img alt="TensorFlow 2.22" src="https://img.shields.io/badge/TENSORFLOW-2.22-FF6F00?style=flat-square&logo=tensorflow&logoColor=white">
+<img alt="Flask" src="https://img.shields.io/badge/FLASK-API-000000?style=flat-square&logo=flask&logoColor=white">
+<img alt="Docker" src="https://img.shields.io/badge/DOCKER-READY-2496ED?style=flat-square&logo=docker&logoColor=white">
+<img alt="Render" src="https://img.shields.io/badge/DEPLOYED%20ON-RENDER-46E3B7?style=flat-square">
 
-## How it works
+</div>
 
-![architecture: data preparation and training, packaging, deployment on Render](images/architecture.png)
+## Quick Links
 
-Images are split and checked in `EDA.ipynb`, three base models are compared and tuned on Colab, and the best one (EfficientNetB0) is saved as weights. `scripts/convert_to_tflite.py` turns the weights into a small `.tflite` file, the Docker image wraps it in a Flask API, and Render builds and runs that image every time I push to GitHub.
+| Resource | Link |
+|---|---|
+| Live app | [vehicle-type-classifier-cnn.onrender.com](https://vehicle-type-classifier-cnn.onrender.com) (free hosting, the first request after a pause is slow) |
+| Training notebook | [Open in Colab](https://colab.research.google.com/github/Mayurkshirsagar-web/vehicle-type-classifier-cnn/blob/main/vechicle_classifier_training.ipynb) |
+| Data analysis | [EDA.ipynb](EDA.ipynb) |
+| Dataset | [Vehicle Type Image Dataset (VTID1)](https://data.mendeley.com/datasets/r7bthvstxw/1) |
+
+## At a Glance
+
+| Test accuracy | Macro-F1 | Model size | Vehicle types |
+|:---:|:---:|:---:|:---:|
+| **94.3%** | **0.923** | **17 MB** | **5** |
 
 
 ## Contents
