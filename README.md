@@ -277,8 +277,7 @@ To get the raw data: the dataset has to be downloaded by hand, because the Mende
 
 1. Open <https://data.mendeley.com/datasets/r7bthvstxw/1> and click **Download All** (you get `r7bthvstxw-2.zip`).
 2. Put the zip in `data/raw/` and extract it, so the images end up in `data/raw/r7bthvstxw-2/r7bthvstxw-1/<class>/`.
-3. Optional check of the zip: `certutil -hashfile data\raw\r7bthvstxw-2.zip SHA256` (Windows) or `sha256sum data/raw/r7bthvstxw-2.zip` (Linux). Expected: `<PASTE YOUR ZIP SHA-256 HERE>`
-4. Run `EDA.ipynb` from top to bottom. It rebuilds `data/processed/` and `manifest.csv`.
+3. Run `EDA.ipynb` from top to bottom. It rebuilds `data/processed/` and `manifest.csv`.
 
 - **Seed:** 42 for the split, NumPy, Python and TensorFlow.
 - **Versions:** pinned in `requirements.txt` and `requirements-docker.txt`.
